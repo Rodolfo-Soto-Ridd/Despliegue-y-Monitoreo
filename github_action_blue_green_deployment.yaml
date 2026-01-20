@@ -1,0 +1,33 @@
+# GitHub Actions para Blue-Green
+name: Blue-Green Deployment
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Deploy to Green environment
+      run: |
+        echo "Deploying to green environment..."
+        # Lógica de deployment a green
+
+    - name: Health check
+      run: |
+        curl -f https://green.example.com/health || exit 1
+
+    - name: Switch traffic to Green
+      run: |
+        # Actualizar load balancer
+        echo "Switching traffic to green..."
+
+    - name: Monitor and rollback if needed
+      run: |
+        # Monitorear por 5 minutos
+        sleep 300
+        # Si hay errores > threshold, rollback

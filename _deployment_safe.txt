@@ -1,0 +1,10 @@
+# Blue-Green Deployment
+# Dos ambientes idénticos: Blue (producción) y Green (staging)
+# Ventajas: Zero-downtime, rollback instantáneo
+
+# Implementación básica:
+# 1. Desplegar en Green
+# 2. Probar Green exhaustivamente
+# 3. Cambiar tráfico a Green (ahora es producción)
+# 4. Mantener Blue como backup
+# 5. Próximo despliegue: Blue se convierte en staging

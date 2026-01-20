@@ -1,0 +1,9 @@
+# Canary Deployment
+# Liberar nueva versión gradualmente
+# Ventajas: Reducir riesgo, testing en producción real
+
+# Estrategia:
+# 1. 5% del tráfico -> Nueva versión
+# 2. Monitorear métricas (errores, performance)
+# 3. Si OK: aumentar a 25%, luego 50%, 100%
+# 4. Si problemas: rollback inmediato
